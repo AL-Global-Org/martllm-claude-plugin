@@ -1,6 +1,6 @@
 {
   "name": "martllm",
-  "description": "MartLLM for Claude Code: make pictures, videos, voice-overs and music from your session with one MartLLM account, and look up model prices.",
+  "description": "MartLLM for Claude Code, Cowork and the Claude app: make pictures, videos, voice-overs and music with one MartLLM account, and look up model prices.",
   "owner": {
     "name": "MartLLM",
     "email": "contact@martllm.com",
@@ -10,9 +10,9 @@
     {
       "name": "martllm",
       "source": "./plugins/martllm",
-      "description": "MartLLM's MCP tools (sign in in the browser, no key to copy), a keyless price catalog, and the MartLLM skill.",
+      "description": "MartLLM's MCP tools (sign in in the browser, no key to copy), a keyless price catalog, the MartLLM skill, one skill per task and /martllm:balance.",
       "category": "productivity",
-      "tags": ["ai-video", "ai-image", "music", "text-to-speech", "model-prices", "mcp"]
+      "tags": ["ai-video", "ai-image", "music", "text-to-speech", "3d", "video-ads", "model-prices", "mcp"]
     }
   ]
 }

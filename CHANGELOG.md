@@ -1,0 +1,40 @@
+# Changelog
+
+Every release of the MartLLM plugin. The newest is first; its number is `version` in
+`plugins/martllm/.claude-plugin/plugin.json`.
+
+## 1.2.0 (2026-12-13)
+
+- **One line to install, nothing to set up.** `claude plugin install martllm --marketplace
+  al-global-tech/martllm-claude-plugin`, then ask. No `/mcp` step: if MartLLM is already set up on this computer
+  (`~/.uberllm/key`, from SKILL.md, `npx martllm init` or another MartLLM plugin), the `martllm` tools use that key
+  by themselves (`scripts/key-header.sh`, Claude Code's `headersHelper`); a key MartLLM refuses is skipped. With no
+  key, Claude opens MartLLM in the browser the first time it needs your account and you press **Connect**
+  (`scripts/link.sh`); from the next session the tools sign in with that key. `/mcp` still works.
+- Voice-overs use the new `make_speech` tool once MartLLM lists it, and the API until then.
+- **One skill per task.** Besides the `martllm` skill, the plugin now carries MartLLM's ten task skills:
+  pictures (`martllm-generate-image`, `martllm-edit-image`), video, music, speech, 3D, video ads
+  (`martllm-ads-studio`), chat, the text tools (captions, reading a picture, transcripts) and
+  `martllm-pick-model` (find a model and its price). Claude loads only the one a request needs.
+- **Signed-in tools first.** Each skill now opens with a short note: when you have signed in, Claude uses the
+  plugin's MartLLM tools instead of asking for an API key, and never adds a second MartLLM server. A picture
+  on your computer is uploaded once and passed to the tools, and every file made is saved in your folder.
+- **`/martllm:balance`** shows what you can spend, what is held for running jobs and what you made this week.
+- The `martllm` skill is the current https://martllm.com/SKILL.md: Ads Studio, Facebook ads, the account
+  limits and the card top-up fee by rank.
+- Works the same in Cowork and the Claude app: add this repository as a marketplace on the plugins page.
+- `plugin.json` lists the hosts the plugin reaches (`network`), and its links point at the plugin guide.
+- `check.sh` runs Claude Code's validator, the Anthropic directory's file rules, the word rules and a live
+  check of both MCP servers. `scripts/sync-skill.sh` refreshes every skill from martllm.com and checks each
+  file against its published sha256.
+- The logo (`plugins/martllm/assets/logo.png`) is in the repository; 1.0.0 named it without shipping it.
+
+## 1.1.0 (2026-12-03)
+
+- The `martllm` skill knows `start_videos` (up to 20 videos in one call), `image_to_video`, and `wait_job`
+  with several `job_ids`, and that a running job says how long it usually takes.
+
+## 1.0.0 (2026-11-30)
+
+- First release: the `martllm` MCP server (sign in in the browser, no key to copy), the keyless
+  `martllm-prices` server, and the `martllm` skill.
