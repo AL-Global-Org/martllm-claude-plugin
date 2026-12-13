@@ -3,6 +3,11 @@
 Every release of the MartLLM plugin. The newest is first; its number is `version` in
 `plugins/martllm/.claude-plugin/plugin.json`.
 
+## 1.2.1 (2026-12-13)
+
+- Voice-overs use the `make_speech` tool, and a picture on your computer goes in with `upload_link` (no key
+  needed), now that both are live. The skills say so instead of "once it is listed".
+
 ## 1.2.0 (2026-12-13)
 
 - **One line to install, nothing to set up.** `claude plugin install martllm --marketplace
@@ -11,7 +16,6 @@ Every release of the MartLLM plugin. The newest is first; its number is `version
   by themselves (`scripts/key-header.sh`, Claude Code's `headersHelper`); a key MartLLM refuses is skipped. With no
   key, Claude opens MartLLM in the browser the first time it needs your account and you press **Connect**
   (`scripts/link.sh`); from the next session the tools sign in with that key. `/mcp` still works.
-- Voice-overs use the new `make_speech` tool once MartLLM lists it, and the API until then.
 - **One skill per task.** Besides the `martllm` skill, the plugin now carries MartLLM's ten task skills:
   pictures (`martllm-generate-image`, `martllm-edit-image`), video, music, speech, 3D, video ads
   (`martllm-ads-studio`), chat, the text tools (captions, reading a picture, transcripts) and

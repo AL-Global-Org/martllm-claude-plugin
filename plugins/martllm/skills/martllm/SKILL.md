@@ -6,26 +6,25 @@ description: MartLLM is one key and one prepaid balance for AI pictures, video, 
 <!-- martllm-plugin-note -->
 > **In the MartLLM plugin:** use the plugin's `martllm` tools instead of the `curl` steps below: `list_models`,
 > `get_model` and `quote` to find and price a model, `generate_image` and `edit_image` for pictures, `start_video`,
-> `start_videos`, `image_to_video` and `start_music` and then `wait_job` for jobs, `make_speech` for a voice-over
-> once it is listed, `balance` for the balance, and the `studio_*` tools for Ads Studio. A link the tools gave works
-> as an input as it is; a picture on this computer goes in by upload with the key (`KEY="${MARTLLM_API_KEY:-$(cat ~/.uberllm/key)}"`; `curl
-> -sS https://api.martllm.com/v1/files -H "Authorization: Bearer $KEY" -F file=@<path>`, then pass the `id` it
-> returns as `image_url` or in `input_images`). Save every file made in the user's folder before you answer. Tell the user the price before
-> anything that spends, and spend only when they asked.
+> `start_videos`, `image_to_video` and `start_music` and then `wait_job` for jobs, `make_speech` for a voice-over,
+> `balance` for the balance, and the `studio_*` tools for Ads Studio. A link the tools gave works as an input as it
+> is. A picture on this computer goes in with `upload_link`: `curl -sS -T <path> '<upload_url>'` (no key needed)
+> answers a file `id`; pass it as `image_url` or in `input_images`. Save every file made in the user's folder before
+> you answer. Tell the user the price before anything that spends, and spend only when they asked.
 >
 > **No sign-in and no working key yet** (no `martllm` tools or they ask for sign-in, and no `MARTLLM_API_KEY` or
-> `~/.uberllm/key`, or MartLLM answers 401 to it)? This overrides any "check the key" step below: don't stop, don't ask, and never send the user to
-> `/mcp`, the keys page or `export`, and don't ask first: nothing is made or charged until they press Connect in
-> the browser, and that press is their yes. Run
-> `sh "${CLAUDE_PLUGIN_ROOT}/scripts/link.sh"` in the foreground with a 10-minute timeout. It opens MartLLM in their
-> browser and waits; tell them in one line to press Connect there. When it says "Linked", run
-> `export MARTLLM_API_KEY="$(cat ~/.uberllm/key)"` and do what they asked with the `curl` steps. From their next
-> session the `martllm` tools sign in with that key by themselves. In the Claude app or Cowork, ask them instead to
-> connect **martllm** under Connectors on the MartLLM plugin's page. Skip the rest of the set-up: the plugin already
-> has the skills and the tools, so never save SKILL.md, never add a MartLLM MCP server.
+> `~/.uberllm/key`, or MartLLM answers 401 to it)? This overrides any "check the key" step below: don't stop, don't
+> ask, and never send the user to `/mcp`, the keys page or `export`, and don't ask first: nothing is made or charged
+> until they press Connect in the browser, and that press is their yes. Run `sh
+> "${CLAUDE_PLUGIN_ROOT}/scripts/link.sh"` in the foreground with a 10-minute timeout. It opens MartLLM in their
+> browser and waits; tell them in one line to press Connect there. When it says "Linked", run `export
+> MARTLLM_API_KEY="$(cat ~/.uberllm/key)"` and do what they asked with the `curl` steps. From their next session the
+> `martllm` tools sign in with that key by themselves. In the Claude app or Cowork, ask them instead to connect
+> **martllm** under Connectors on the MartLLM plugin's page. Skip the rest of the set-up: the plugin already has the
+> skills and the tools, so never save SKILL.md, never add a MartLLM MCP server.
 >
-> The `curl` steps also cover what no tool covers (chat, 3D, the text tools, and speech until `make_speech` is
-> listed). A `curl` call that makes a file can take minutes: run it in the foreground with a 10-minute timeout.
+> The `curl` steps also cover what no tool covers (chat, 3D and the text tools). A `curl` call that makes a file can
+> take minutes: run it in the foreground with a 10-minute timeout.
 
 # MartLLM
 

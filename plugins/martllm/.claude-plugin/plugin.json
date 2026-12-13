@@ -1,7 +1,7 @@
 {
   "name": "martllm",
   "displayName": "MartLLM",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Make and edit pictures, start videos and music, make video ads and price any request with your MartLLM account. Includes a keyless price catalog, the MartLLM skill and one skill per task.",
   "author": {
     "name": "MartLLM",
