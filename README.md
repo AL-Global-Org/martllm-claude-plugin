@@ -1,7 +1,7 @@
 # MartLLM plugin for Claude
 
 ```
-claude plugin install martllm --marketplace al-global-tech/martllm-claude-plugin
+claude plugin install martllm --marketplace AL-Global-Org/martllm-claude-plugin
 ```
 
 Then start `claude` and ask: "make a 5-second video of a glass bottle on a beach".
@@ -20,12 +20,12 @@ your email and press **Connect**. Prices work without signing in. To disconnect 
 key at https://martllm.com/dashboard/keys.
 
 **Inside a Claude Code session** (2.1.275 or later) the same install is
-`/plugin install martllm --marketplace al-global-tech/martllm-claude-plugin`. You can also sign in from Claude
+`/plugin install martllm --marketplace AL-Global-Org/martllm-claude-plugin`. You can also sign in from Claude
 Code's own menu: `/mcp`, pick **martllm**, press **Allow** in the browser.
 
 **Cowork and the Claude app** (claude.ai and Claude Desktop): open the
 [plugins page](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter
-`al-global-tech/martllm-claude-plugin`, add **MartLLM**, then connect **martllm** under **Connectors** on
+`AL-Global-Org/martllm-claude-plugin`, add **MartLLM**, then connect **martllm** under **Connectors** on
 its page and sign in. A plugin added there also reaches Claude Code on the same account.
 
 ### What you get

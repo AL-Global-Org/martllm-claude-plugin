@@ -7,13 +7,13 @@ Claude Code, Cowork or the Claude app, and check what any request costs before y
 Install in Claude Code, from a terminal:
 
 ```
-claude plugin install martllm --marketplace al-global-tech/martllm-claude-plugin
+claude plugin install martllm --marketplace AL-Global-Org/martllm-claude-plugin
 ```
 
 Then start `claude` and ask for what you want. The first time, press **Connect** in the browser that opens.
-In a session the same install is `/plugin install martllm --marketplace al-global-tech/martllm-claude-plugin`.
+In a session the same install is `/plugin install martllm --marketplace AL-Global-Org/martllm-claude-plugin`.
 In Cowork or the Claude app: on the plugins page choose **Add > Add marketplace**, enter
-`al-global-tech/martllm-claude-plugin`, then add **MartLLM**.
+`AL-Global-Org/martllm-claude-plugin`, then add **MartLLM**.
 
 ## What the plugin runs and sends
 

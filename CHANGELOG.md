@@ -3,6 +3,11 @@
 Every release of the MartLLM plugin. The newest is first; its number is `version` in
 `plugins/martllm/.claude-plugin/plugin.json`.
 
+## 1.2.2 (2026-12-14)
+
+- The repository moved to https://github.com/AL-Global-Org/martllm-claude-plugin (old links redirect). Install lines
+  and links point there.
+
 ## 1.2.1 (2026-12-13)
 
 - Voice-overs use the `make_speech` tool, and a picture on your computer goes in with `upload_link` (no key
@@ -11,7 +16,7 @@ Every release of the MartLLM plugin. The newest is first; its number is `version
 ## 1.2.0 (2026-12-13)
 
 - **One line to install, nothing to set up.** `claude plugin install martllm --marketplace
-  al-global-tech/martllm-claude-plugin`, then ask. No `/mcp` step: if MartLLM is already set up on this computer
+  AL-Global-Org/martllm-claude-plugin`, then ask. No `/mcp` step: if MartLLM is already set up on this computer
   (`~/.uberllm/key`, from SKILL.md, `npx martllm init` or another MartLLM plugin), the `martllm` tools use that key
   by themselves (`scripts/key-header.sh`, Claude Code's `headersHelper`); a key MartLLM refuses is skipped. With no
   key, Claude opens MartLLM in the browser the first time it needs your account and you press **Connect**
