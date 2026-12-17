@@ -97,7 +97,7 @@ Do not ask the user for a password; MartLLM has none. Link a key with one browse
    The answer has `link_code`, `device_code` (secret — keep it to yourself), `verification_url`,
    `expires_in` (seconds) and `interval` (seconds).
 2. Tell the user, in plain words: "Open <verification_url>, sign in (Google, or an emailed 6-digit code — it
-   creates the account if they have none), check the code says <link_code>, and press Approve."
+   creates the account if they have none), check the code says <link_code>, and press Connect."
 3. Every `interval` seconds: `POST https://api.martllm.com/api/v1/cli/link/poll` with `{"device_code": "<device_code>"}`.
    Wait in the FOREGROUND (one blocking loop, up to `expires_in`), not as a background job, so you carry on
    the moment they approve.
@@ -375,7 +375,17 @@ HTTP, the same key). Claude Code:
 key). Tools: list_models, get_model, quote, generate_image, edit_image, start_video, start_videos (up to 20 videos in
 one call: several prompts, first frames or takes), image_to_video (makes the picture, then the video from it), start_music, get_job,
 wait_job (waits up to 50 s per call; job_ids waits for several at once; a running job says how long it has run and usually
-takes: keep waiting, never start it again), list_library, list_kits, balance, the Ads Studio tools and the Facebook ads tools below. Guide: https://martllm.com/docs/mcp
+takes: keep waiting, never start it again), make_speech (a voice-over, answers a link), upload_link (a link that takes one file
+from the user's computer with no key: `curl -sS -T <file> '<upload_url>'`, answers a file id), list_library, list_kits, balance, the Ads Studio tools, the Connections tools and the Facebook ads and Vault tools below. Guide: https://martllm.com/docs/mcp
+To save a picture as a file, leave `return_image` off: the answer then has `data[].url`. Don't pay twice for a link: if an
+answer made with `return_image: true` came back without a url, ask the user before making it again.
+
+**Connections** — save finished files to the user's own apps (Google Drive, their own bucket, a
+WooCommerce product) or bring files in from them. `GET https://api.martllm.com/v1/connections` (MCP `list_connections`)
+lists their connected apps; none → send the user to https://martllm.com/dashboard/settings/connections to connect one (you can't do it for them).
+Save: `POST /v1/connections/links/<link id>/send` `{job_id | file_id}` (MCP `save_to`), or add `deliver_to: [{link_id}]` to a media
+request. Posting (a photo on a WooCommerce product) only with `publish_to` after the user said yes. Bring a file in:
+`list_connection_items` then `pick_file`; its url works as `image_url`. Guide: https://martllm.com/docs/connectors
 
 **Facebook ads** — put pictures and videos made here into the user's own Facebook ad accounts (their Facebook login, connected
 once with Facebook's own dialog). `GET https://api.martllm.com/v1/meta-ads` (MCP `meta_ads_connect`): not connected → give the user `connect_url` to
@@ -384,6 +394,14 @@ open (Facebook asks them to log in and allow MartLLM), then call it again; `miss
 campaign, ad set and one ad per picture or video (up to 10), ALL PAUSED; nothing runs until the user switches it on in Facebook Ads Manager.
 Check jobs with `GET /v1/meta-ads/jobs/<job id>` (MCP `meta_ads_job`). Only a daily budget the user gave; never invent claims,
 prices or reviews in ad text. Guide: https://martllm.com/docs/facebook-ads
+
+**Vault** — the user's own keys and business details, sealed on MartLLM (optional, free). `GET https://api.martllm.com/v1/vault` (MCP `vault_list`)
+lists what this key may use: a secret shows only its name, hint, sites and last 4 characters, business info shows its value. To call another
+service with a secret, `POST /v1/vault/call` `{method, url, headers?, body?}` (MCP `vault_call`) with `{{vault:NAME}}` where the key goes;
+MartLLM fills it in and sends it only to the sites the item is tied to (https only), and the answer shows `[vault:NAME]`, never the key.
+Never ask the user to paste a key into the chat: `POST /v1/vault/ask` `{name, label?, hint?, kind?, hosts?}` (MCP `vault_ask`) gives an
+`ask_url` (once, 1 hour) for the user to open and type it, then list again. `vault_host_not_allowed` means the link's site is not one the
+user allowed: never send the key elsewhere. Guide: https://martllm.com/docs/vault
 
 **Ads Studio** — finished video ads for a product from a template (micro drama, cartoon or claymation story, talking object,
 UGC, product motion, static ads). `GET https://api.martllm.com/v1/studio/templates` (MCP `studio_list_templates`) lists them with a real
@@ -439,13 +457,14 @@ base_url https://api.martllm.com/v1. Every answer carries what it cost in the `X
 | 402 | `insufficient_credits` | balance is lower than the request can cost | user adds credit at https://martllm.com/dashboard/account#add-credit, or send a smaller `max_tokens` |
 | 402 | `key_spend_cap_exceeded` | this key reached its spending or daily limit | raise it at https://martllm.com/dashboard/keys, or wait for the reset |
 | 402 | `member_budget_reached` | the key's owner on a team account used their monthly budget | the account owner raises it at https://martllm.com/dashboard/account#team, or wait for the 1st (UTC) |
+| 402 | `client_budget_reached` | the request counts for a client (one of the account's customers) whose monthly budget is used up | the account owner raises it at https://martllm.com/dashboard/keys#clients, or wait for the 1st (UTC) |
 | 402 | `approval_required` | an agent key asked to spend more than it may without asking; nothing ran | tell the user the approval link from the message; once they approve, send the same call again |
 | 402 | `agent_call_cap` | the call can cost more than the agent key's most per call | use a cheaper model or a lower `max_tokens` |
 | 402 | `approval_denied` | the account owner said no to this call | do not send it again |
 | 400 | `max_price_exceeded` | nothing sells it within your `provider.max_price` | raise it, or name other `models` |
 | 400 | `invalid_request` | the request itself is wrong (message says why) | fix the request; do not retry as-is |
 | 404 | `model_not_found` | that model id is not available | pick one from `/v1/models` |
-| 429 | `rate_limited` | too many requests | wait `Retry-After` seconds, then retry; `X-RateLimit-Remaining` / `-Reset` are on every answer |
+| 429 | `rate_limited` | too many requests | wait `Retry-After` seconds, then retry; `X-RateLimit-Remaining` / `-Reset` are on every answer except reads. Polling jobs (`GET`) has its own, wider limit |
 | 429 | `account_concurrency_limit` | your account already runs the most requests at once it can (all keys together) | wait `Retry-After` seconds or for one to finish, then retry; nothing was charged |
 | 429 | `account_rate_limit` | your account started the most requests per minute it can (all keys together) | wait `Retry-After` seconds, then retry; nothing was charged |
 | 503 | `no_available_provider` | no provider can serve that model right now; MartLLM already retried | retry in a minute or pick another model |

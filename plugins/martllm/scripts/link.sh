@@ -6,7 +6,7 @@
 api="https://api.martllm.com/api/v1/cli/link"
 dir="$HOME/.uberllm"
 f="$dir/key"
-if [ -s "$f" ] && grep -q '^ull_' "$f"; then
+if [ -s "$f" ] && grep -Eq '^(ull|mart)_' "$f"; then
   # Keep a key MartLLM still takes; replace one it refuses (revoked or expired).
   code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -H "Authorization: Bearer $(tr -d ' \t\r\n' < "$f")" \
     https://api.martllm.com/v1/balance 2>/dev/null)
@@ -43,7 +43,7 @@ while [ "$waited" -lt "$ttl" ]; do
   case "$r" in
     *'"approved"'*)
       key=$(field "$r" api_key)
-      case "$key" in ull_*) ;; *) echo "MartLLM approved the sign-in but sent no key. Try again."; exit 1 ;; esac
+      case "$key" in ull_*|mart_*) ;; *) echo "MartLLM approved the sign-in but sent no key. Try again."; exit 1 ;; esac
       (umask 077; mkdir -p "$dir" && chmod 700 "$dir" && printf '%s\n' "$key" > "$f" && chmod 600 "$f") || {
         echo "Could not save the key to ~/.uberllm/key."; exit 1; }
       echo "Linked: the key is saved in ~/.uberllm/key (only you can read it)."

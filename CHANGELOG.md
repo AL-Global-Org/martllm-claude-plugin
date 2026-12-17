@@ -3,6 +3,12 @@
 Every release of the MartLLM plugin. The newest is first; its number is `version` in
 `plugins/martllm/.claude-plugin/plugin.json`.
 
+## 1.2.3 (2026-12-17)
+
+- Keys that start with `mart_` work as well as keys that start with `ull_`.
+- The skills link a key for you in the browser when there is none, and the add-credit links open the right screen.
+- The skill says that checking on a job has its own, wider request limit.
+
 ## 1.2.2 (2026-12-14)
 
 - The repository moved to https://github.com/AL-Global-Org/martllm-claude-plugin (old links redirect). Install lines

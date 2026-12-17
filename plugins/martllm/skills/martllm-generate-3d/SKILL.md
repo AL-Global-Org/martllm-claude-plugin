@@ -50,17 +50,21 @@ fails, is canceled or expires costs nothing.
 The commands use `curl` and `jq`. Without `jq`, read the JSON yourself. On Windows PowerShell, type
 `curl.exe`.
 
-## 0. Check the key
+## 0. Get the key
 
 ```sh
-[ -n "$MARTLLM_API_KEY" ] && echo "key is set" || echo "key is missing"
+[ -n "$MARTLLM_API_KEY" ] && echo "key is set" || { [ -s ~/.uberllm/key ] && echo "key saved" || echo "no key"; }
 ```
 
-If it is missing, stop and ask the user to create a key at https://martllm.com/dashboard/keys, add
-credit at https://martllm.com/dashboard/credits, and run `export MARTLLM_API_KEY=ull_...` in the
-shell you run in. Do not ask them to paste the key into the chat. If they set MartLLM up with its
-installer before, the key is already saved on this computer and
-`export MARTLLM_API_KEY="$(cat ~/.uberllm/key)"` is enough.
+- `key is set`: use `$MARTLLM_API_KEY`.
+- `key saved` (MartLLM was set up on this computer before): `export MARTLLM_API_KEY="$(cat ~/.uberllm/key)"`.
+  Never print the key.
+- `no key`: link one now; the user only presses Connect in the browser. Follow section 1 of
+  https://martllm.com/SKILL.md: start the link, give the user the page to open, wait in the foreground,
+  then save the key to `~/.uberllm/key` (`chmod 600`) so every tool on this computer can use it. Never
+  ask the user to create, copy or paste a key.
+
+If a request answers HTTP 402, ask the user to add credit at https://martllm.com/dashboard/account#add-credit.
 
 ## 1. Pick the model
 
@@ -214,7 +218,7 @@ Then delete `$TMP`.
 | HTTP | `error.code` | What to do |
 |---|---|---|
 | 401 | `invalid_api_key`, `missing_api_key` | The key is wrong or revoked. Ask the user for a new one (step 0). |
-| 402 | `insufficient_credits` | The balance cannot cover the job. The message says how much it needs. The user adds credit at https://martllm.com/dashboard/credits. |
+| 402 | `insufficient_credits` | The balance cannot cover the job. The message says how much it needs. The user adds credit at https://martllm.com/dashboard/account#add-credit. |
 | 400 | `invalid_request` | The message says what is wrong (a missing input, a setting the model does not take). Fix it from step 2. |
 | 400 | `max_cost_too_low` | It can cost more than `max_cost`. Nothing was charged. Quote again and tell the user. |
 | 400 | `wrong_endpoint` | That model is not a 3D model. The message names the right route. |

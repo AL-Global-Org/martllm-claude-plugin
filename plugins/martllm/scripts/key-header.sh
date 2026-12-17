@@ -9,8 +9,8 @@ f="$HOME/.uberllm/key"
 k=""
 [ -r "$f" ] && k=$(tr -d ' \t\r\n' < "$f")
 case "$k" in
-  ull_*[!A-Za-z0-9_-]*|ull_|'') echo '{}'; exit 0 ;;
-  ull_*) ;;
+  *[!A-Za-z0-9_-]*|ull_|mart_|'') echo '{}'; exit 0 ;;
+  ull_*|mart_*) ;;
   *) echo '{}'; exit 0 ;;
 esac
 # A key MartLLM refuses (revoked, expired) would block the browser sign-in too, so check it (free, a few seconds at
