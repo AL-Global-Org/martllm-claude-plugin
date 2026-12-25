@@ -3,6 +3,11 @@
 Every release of the MartLLM plugin. The newest is first; its number is `version` in
 `plugins/martllm/.claude-plugin/plugin.json`.
 
+## 1.2.4 (2026-12-25)
+
+- MartLLM no longer sells Claude models or OpenAI's GPT chat models, so nothing here names them as a choice.
+- The skill sets every Claude Code model variable, so no request asks for a model that is not sold.
+
 ## 1.2.3 (2026-12-17)
 
 - Keys that start with `mart_` work as well as keys that start with `ull_`.

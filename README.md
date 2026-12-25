@@ -55,7 +55,7 @@ connector, paste `https://api.martllm.com/mcp/connect`, sign in and press Allow.
 
 ### Costs
 
-MartLLM is prepaid. Each request costs what its provider charged for it, and the price is shown before
+MartLLM is prepaid. Each request costs the price of the offer that served it, and the price is shown before
 anything is made; requests that fail are not billed. Requests sent through MartLLM are served by
 third-party providers. Prices: https://martllm.com/pricing.
 
